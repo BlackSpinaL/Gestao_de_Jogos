@@ -171,7 +171,7 @@ span[class*="material-symbols"],
 /* ===== CONTAINER ===== */
 
 .block-container {{
-    max-width: 960px !important;
+    max-width: 1080px !important;
     margin: 0 auto !important;
     padding-top: 2.2rem;
     padding-bottom: 2rem;
@@ -185,17 +185,17 @@ span[class*="material-symbols"],
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 12px !important;
+    gap: 14px !important;
 
     text-align: center !important;
     color: #F8FAFC !important;
 
     font-weight: 700;
-    font-size: 2rem;
+    font-size: 2.55rem;
     line-height: 1.2;
 
-    margin: 0 0 0.65rem 0;
-    letter-spacing: 1px;
+    margin: 0 0 0.85rem 0;
+    letter-spacing: 1.2px;
     text-transform: uppercase;
 
     text-shadow:
@@ -207,7 +207,7 @@ span[class*="material-symbols"],
 .titulo-icon {{
     font-family: 'Material Symbols Rounded' !important;
 
-    font-size: 2.2rem !important;
+    font-size: 2.85rem !important;
     font-weight: 400 !important;
 
     color: #FACC15 !important;
@@ -224,16 +224,16 @@ span[class*="material-symbols"],
     display: flex !important;
     justify-content: center !important;
     width: 100% !important;
-    margin: 0 0 2.2rem 0 !important;
+    margin: 0 0 2.4rem 0 !important;
 }}
 
 .subtitulo-central {{
     display: inline-block !important;
 
-    padding: 0.35rem 1.1rem;
+    padding: 0.45rem 1.35rem;
 
-    background: rgba(12, 16, 32, 0.76);
-    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(12, 16, 32, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.4);
     border-radius: 999px;
 
     backdrop-filter: blur(8px);
@@ -242,12 +242,12 @@ span[class*="material-symbols"],
     color: #BAE6FD !important;
 
     font-weight: 400;
-    font-size: 0.82rem;
-    letter-spacing: 0.4px;
+    font-size: 1rem;
+    letter-spacing: 0.45px;
 
     box-shadow:
         0 4px 14px rgba(0, 0, 0, 0.5),
-        inset 0 0 10px rgba(56, 189, 248, 0.1);
+        inset 0 0 10px rgba(56, 189, 248, 0.12);
 
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }}
@@ -256,7 +256,7 @@ span[class*="material-symbols"],
 
 .app-card-wrap {{
     width: 100% !important;
-    margin-bottom: 0.9rem !important;
+    margin-bottom: 1.05rem !important;
 }}
 
 /* ===== CARDS DOS JOGOS ===== */
@@ -267,13 +267,13 @@ span[class*="material-symbols"],
     align-items: center !important;
     justify-content: space-between !important;
 
-    gap: 0.9rem !important;
+    gap: 1.1rem !important;
 
     width: 100% !important;
-    min-height: 78px !important;
+    min-height: 94px !important;
     box-sizing: border-box !important;
 
-    padding: 0.9rem 1.15rem !important;
+    padding: 1.1rem 1.4rem !important;
     margin: 0 !important;
 
     background:
@@ -287,7 +287,7 @@ span[class*="material-symbols"],
 
     border: 1px solid rgba(var(--accent-rgb), 0.45) !important;
     border-left: 4px solid var(--accent) !important;
-    border-radius: 12px !important;
+    border-radius: 13px !important;
 
     box-shadow:
         0 6px 18px rgba(0, 0, 0, 0.65),
@@ -344,7 +344,7 @@ span[class*="material-symbols"],
 .stApp a.app-card .app-left {{
     display: flex !important;
     align-items: center !important;
-    gap: 0.9rem !important;
+    gap: 1.05rem !important;
     flex: 1 !important;
     min-width: 0 !important;
 }}
@@ -356,11 +356,11 @@ span[class*="material-symbols"],
     align-items: center !important;
     justify-content: center !important;
 
-    width: 44px !important;
-    height: 44px !important;
+    width: 52px !important;
+    height: 52px !important;
     flex-shrink: 0 !important;
 
-    border-radius: 10px !important;
+    border-radius: 12px !important;
 
     background: rgba(var(--accent-rgb), 0.15) !important;
     border: 1px solid rgba(var(--accent-rgb), 0.5) !important;
@@ -384,7 +384,7 @@ span[class*="material-symbols"],
 .stApp a.app-card .app-icon {{
     font-family: 'Material Symbols Rounded' !important;
 
-    font-size: 23px !important;
+    font-size: 28px !important;
     font-weight: 400 !important;
 
     color: var(--accent) !important;
@@ -401,13 +401,13 @@ span[class*="material-symbols"],
     flex-direction: column !important;
     justify-content: center !important;
     align-items: flex-start !important;
-    gap: 3px !important;
+    gap: 4px !important;
     min-width: 0 !important;
     text-align: left !important;
 }}
 
 .stApp a.app-card .app-name {{
-    font-size: 1.04rem !important;
+    font-size: 1.3rem !important;
     font-weight: 600 !important;
 
     color: #F8FAFC !important;
@@ -415,7 +415,7 @@ span[class*="material-symbols"],
     line-height: 1.25 !important;
     text-align: left !important;
 
-    letter-spacing: 0.2px;
+    letter-spacing: 0.25px;
     transition: color 0.22s ease !important;
 }}
 
@@ -425,12 +425,12 @@ span[class*="material-symbols"],
 }}
 
 .stApp a.app-card .app-tag {{
-    font-size: 0.72rem !important;
+    font-size: 0.86rem !important;
     font-weight: 500 !important;
 
     color: rgba(var(--accent-rgb), 0.95) !important;
 
-    letter-spacing: 0.7px;
+    letter-spacing: 0.75px;
     text-transform: uppercase;
     text-align: left !important;
 }}
@@ -440,7 +440,7 @@ span[class*="material-symbols"],
 .stApp a.app-card .app-arrow {{
     font-family: 'Material Symbols Rounded' !important;
 
-    font-size: 21px !important;
+    font-size: 26px !important;
     font-weight: 400 !important;
 
     color: rgba(var(--accent-rgb), 0.75) !important;
@@ -462,17 +462,17 @@ span[class*="material-symbols"],
 .rodape-minimo {{
     text-align: center;
 
-    color: #94A3B8 !important;
+    color: #CBD5E1 !important;
 
-    font-size: 10.5px;
+    font-size: 0.86rem;
 
-    margin-top: 2.6rem;
-    padding-top: 0.9rem;
+    margin-top: 2.8rem;
+    padding-top: 1rem;
 
-    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
 
     letter-spacing: 0.35px;
-    line-height: 1.7;
+    line-height: 1.75;
 
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
 }}
