@@ -22,13 +22,11 @@ def get_base64(bin_file):
         with open(bin_file, "rb") as f:
             data = f.read()
         return base64.b64encode(data).decode()
-
     except FileNotFoundError:
         return None
 
 
 def get_font_face_css():
-
     font_300 = get_base64("rawline-300.ttf")
     font_400 = get_base64("rawline-400.ttf")
     font_700 = get_base64("rawline-700.ttf")
@@ -39,8 +37,7 @@ def get_font_face_css():
         css += f"""
         @font-face {{
             font-family: 'Rawline';
-            src: url('data:font/ttf;base64,{font_300}')
-            format('truetype');
+            src: url('data:font/ttf;base64,{font_300}') format('truetype');
             font-weight: 300;
         }}
         """
@@ -49,8 +46,7 @@ def get_font_face_css():
         css += f"""
         @font-face {{
             font-family: 'Rawline';
-            src: url('data:font/ttf;base64,{font_400}')
-            format('truetype');
+            src: url('data:font/ttf;base64,{font_400}') format('truetype');
             font-weight: 400;
         }}
         """
@@ -59,8 +55,7 @@ def get_font_face_css():
         css += f"""
         @font-face {{
             font-family: 'Rawline';
-            src: url('data:font/ttf;base64,{font_700}')
-            format('truetype');
+            src: url('data:font/ttf;base64,{font_700}') format('truetype');
             font-weight: 700;
         }}
         """
@@ -69,11 +64,9 @@ def get_font_face_css():
 
 
 def set_background(png_file):
-
     bin_str = get_base64(png_file)
 
     if bin_str:
-
         page_bg_img = f"""
         <style>
         .stApp {{
@@ -93,7 +86,6 @@ def set_background(png_file):
         """
 
         st.markdown(page_bg_img, unsafe_allow_html=True)
-
         return True
 
     return False
@@ -104,9 +96,7 @@ def set_background(png_file):
 # ==========================================
 
 if not set_background("fundo.jpg"):
-
     if not set_background("fundo.png"):
-
         st.warning("⚠️ Imagem de fundo não encontrada!")
 
 
@@ -121,10 +111,10 @@ font_css = get_font_face_css()
 # IMPORTAÇÃO DOS ÍCONES
 # ==========================================
 
-st.markdown("""
-<link rel="stylesheet"
-href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0">
-""", unsafe_allow_html=True)
+st.markdown(
+    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0">',
+    unsafe_allow_html=True
+)
 
 
 # ==========================================
@@ -360,23 +350,15 @@ a.app-card:hover .app-icon {{
 # ==========================================
 
 st.markdown(
-    """
-    <h1 class="titulo-central">
-        <span class="material-symbols-rounded titulo-icon">
-            sports_esports
-        </span>
-        Fliperama de Mesa
-    </h1>
-    """,
+    '<h1 class="titulo-central">'
+    '<span class="material-symbols-rounded titulo-icon">sports_esports</span>'
+    'Fliperama de Mesa'
+    '</h1>',
     unsafe_allow_html=True
 )
 
 st.markdown(
-    """
-    <p class="subtitulo-central">
-        Clique em um jogo para abri-lo em uma nova aba
-    </p>
-    """,
+    '<p class="subtitulo-central">Clique em um jogo para abri-lo em uma nova aba</p>',
     unsafe_allow_html=True
 )
 
@@ -386,27 +368,22 @@ st.markdown(
 # ==========================================
 
 apps = {
-
     "Cemitério das Almas": {
         "url": "https://cemiteriodasalmas.streamlit.app/",
         "icon": "skull"
     },
-
     "Pacman": {
         "url": "https://pacmantabuleiro.streamlit.app/",
         "icon": "sports_esports"
     },
-
     "Pega Ladrão": {
         "url": "https://pegaladrao.streamlit.app/",
         "icon": "directions_run"
     },
-
     "Rock And Roll Racing": {
         "url": "https://rocknrollracing.streamlit.app/",
         "icon": "sports_motorsports"
     },
-
 }
 
 
@@ -415,33 +392,15 @@ apps = {
 # ==========================================
 
 def criar_card(nome, info):
-
     nome_seguro = html.escape(nome)
-
-    url_segura = html.escape(
-        info["url"],
-        quote=True
-    )
-
+    url_segura = html.escape(info["url"], quote=True)
     icone = html.escape(info["icon"])
 
     st.markdown(
-        f"""
-        <a class="app-card"
-           href="{url_segura}"
-           target="_blank"
-           rel="noopener noreferrer">
-
-            <span class="app-name">
-                {nome_seguro}
-            </span>
-
-            <span class="app-icon">
-                {icone}
-            </span>
-
-        </a>
-        """,
+        f'<a class="app-card" href="{url_segura}" target="_blank" rel="noopener noreferrer">'
+        f'<span class="app-name">{nome_seguro}</span>'
+        f'<span class="app-icon">{icone}</span>'
+        f'</a>',
         unsafe_allow_html=True
     )
 
@@ -466,18 +425,14 @@ col_esq, col_dir = st.columns(2)
 # ===== COLUNA ESQUERDA =====
 
 with col_esq:
-
     for nome, info in coluna_1:
-
         criar_card(nome, info)
 
 
 # ===== COLUNA DIREITA =====
 
 with col_dir:
-
     for nome, info in coluna_2:
-
         criar_card(nome, info)
 
 
@@ -486,19 +441,13 @@ with col_dir:
 # ==========================================
 
 st.markdown(
-    """
-    <p class='rodape-minimo'>
-
-        Jogos de tabuleiro desenvolvidos por
-        <strong>André Torres</strong>
-        · Estratégia, diversão e desafios à mesa.
-
-        <br>
-
-        © 2026 · Todos os direitos reservados
-        · andretorres.adm@gmail.com
-
-    </p>
-    """,
+    "<p class='rodape-minimo'>"
+    "Jogos de tabuleiro desenvolvidos por "
+    "<strong>André Torres</strong>"
+    " · Estratégia, diversão e desafios à mesa."
+    "<br>"
+    "© 2026 · Todos os direitos reservados"
+    " · andretorres.adm@gmail.com"
+    "</p>",
     unsafe_allow_html=True
 )
