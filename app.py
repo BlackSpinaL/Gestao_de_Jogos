@@ -73,7 +73,7 @@ def set_background(png_file):
             background-image:
                 radial-gradient(
                     circle at 50% 45%,
-                    rgba(9, 11, 22, 0.45) 0%,
+                    rgba(9, 11, 22, 0.42) 0%,
                     rgba(8, 10, 20, 0.78) 100%
                 ),
                 url("data:image/png;base64,{bin_str}");
@@ -129,7 +129,11 @@ st.markdown(f"""
 
 /* ===== FONTES GERAIS ===== */
 
-html, body, .stApp, .stApp * {{
+html, body, .stApp {{
+    font-family: 'Rawline', 'Segoe UI', Tahoma, sans-serif !important;
+}}
+
+.stApp *:not(.material-symbols-rounded):not([data-testid="stIconMaterial"]) {{
     font-family: 'Rawline', 'Segoe UI', Tahoma, sans-serif !important;
 }}
 
@@ -143,23 +147,25 @@ span[class*="material-symbols"],
     font-family: 'Material Symbols Rounded' !important;
 }}
 
-/* ===== TEXTOS ===== */
+/* ===== TEXTOS GERAIS (baixa especificidade com :where) ===== */
 
-.stApp h1,
-.stApp h2,
-.stApp h3,
-.stApp h4,
-.stApp h5,
-.stApp h6,
-.stApp p,
-.stApp span,
-.stApp div,
-.stApp a,
-.stApp li,
-.stApp label,
-[data-testid="stMarkdownContainer"],
-[data-testid="stWidgetLabel"] {{
-    color: #FFFFFF !important;
+:where(
+    .stApp h1,
+    .stApp h2,
+    .stApp h3,
+    .stApp h4,
+    .stApp h5,
+    .stApp h6,
+    .stApp p,
+    .stApp span,
+    .stApp div,
+    .stApp a,
+    .stApp li,
+    .stApp label,
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stWidgetLabel"]
+) {{
+    color: #FFFFFF;
 }}
 
 /* ===== CONTAINER ===== */
@@ -188,7 +194,7 @@ span[class*="material-symbols"],
     font-size: 2rem;
     line-height: 1.2;
 
-    margin: 0 0 0.55rem 0;
+    margin: 0 0 0.65rem 0;
     letter-spacing: 1px;
     text-transform: uppercase;
 
@@ -212,16 +218,22 @@ span[class*="material-symbols"],
         0 0 28px rgba(250, 204, 21, 0.45);
 }}
 
-/* ===== SUBTÍTULO EM PÍLULA ===== */
+/* ===== WRAPPER E SUBTÍTULO EM PÍLULA ===== */
+
+.subtitulo-wrap {{
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin: 0 0 2.2rem 0 !important;
+}}
 
 .subtitulo-central {{
-    display: table;
-    margin: 0 auto 2.2rem auto;
+    display: inline-block !important;
 
-    padding: 0.32rem 1rem;
+    padding: 0.35rem 1.1rem;
 
-    background: rgba(12, 16, 32, 0.72);
-    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(12, 16, 32, 0.76);
+    border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 999px;
 
     backdrop-filter: blur(8px);
@@ -240,9 +252,16 @@ span[class*="material-symbols"],
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }}
 
-/* ===== CARDS DOS JOGOS (ESTILO ISOMÉTRICO NEON) ===== */
+/* ===== WRAPPER DO CARD ===== */
 
-a.app-card {{
+.app-card-wrap {{
+    width: 100% !important;
+    margin-bottom: 0.9rem !important;
+}}
+
+/* ===== CARDS DOS JOGOS ===== */
+
+.stApp a.app-card {{
     position: relative;
     display: flex !important;
     align-items: center !important;
@@ -251,28 +270,29 @@ a.app-card {{
     gap: 0.9rem !important;
 
     width: 100% !important;
-    min-height: 76px !important;
+    min-height: 78px !important;
+    box-sizing: border-box !important;
 
-    padding: 0.85rem 1.1rem !important;
-    margin-bottom: 0.85rem !important;
+    padding: 0.9rem 1.15rem !important;
+    margin: 0 !important;
 
     background:
         linear-gradient(
             135deg,
-            rgba(13, 17, 34, 0.86) 0%,
-            rgba(18, 22, 44, 0.76) 100%
+            rgba(13, 17, 34, 0.88) 0%,
+            rgba(18, 22, 44, 0.78) 100%
         ) !important;
 
     backdrop-filter: blur(12px) !important;
 
-    border: 1px solid rgba(var(--accent-rgb), 0.42) !important;
+    border: 1px solid rgba(var(--accent-rgb), 0.45) !important;
     border-left: 4px solid var(--accent) !important;
     border-radius: 12px !important;
 
     box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.6),
+        0 6px 18px rgba(0, 0, 0, 0.65),
         inset 0 0 18px rgba(var(--accent-rgb), 0.08),
-        0 0 12px rgba(var(--accent-rgb), 0.12) !important;
+        0 0 12px rgba(var(--accent-rgb), 0.15) !important;
 
     color: #F1F5F9 !important;
     text-decoration: none !important;
@@ -283,14 +303,14 @@ a.app-card {{
 
 /* Brilho diagonal sutil no card */
 
-a.app-card::before {{
+.stApp a.app-card::before {{
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(
         120deg,
         transparent 20%,
-        rgba(var(--accent-rgb), 0.08) 50%,
+        rgba(var(--accent-rgb), 0.09) 50%,
         transparent 80%
     );
     pointer-events: none;
@@ -298,12 +318,12 @@ a.app-card::before {{
 
 /* ===== EFEITO HOVER ===== */
 
-a.app-card:hover {{
+.stApp a.app-card:hover {{
     background:
         linear-gradient(
             135deg,
-            rgba(22, 27, 52, 0.95) 0%,
-            rgba(28, 32, 62, 0.88) 100%
+            rgba(22, 27, 52, 0.96) 0%,
+            rgba(28, 32, 62, 0.9) 100%
         ) !important;
 
     border-color: rgba(var(--accent-rgb), 0.95) !important;
@@ -312,56 +332,56 @@ a.app-card:hover {{
     transform: translateY(-3px) scale(1.008) !important;
 
     box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.7),
-        0 0 22px rgba(var(--accent-rgb), 0.38),
-        inset 0 0 24px rgba(var(--accent-rgb), 0.16) !important;
+        0 10px 24px rgba(0, 0, 0, 0.75),
+        0 0 22px rgba(var(--accent-rgb), 0.42),
+        inset 0 0 24px rgba(var(--accent-rgb), 0.18) !important;
 
     text-decoration: none !important;
 }}
 
 /* ===== LADO ESQUERDO DO CARD ===== */
 
-.app-left {{
+.stApp a.app-card .app-left {{
     display: flex !important;
     align-items: center !important;
-    gap: 0.85rem !important;
+    gap: 0.9rem !important;
     flex: 1 !important;
-    min-width: 0;
+    min-width: 0 !important;
 }}
 
 /* ===== CÁPSULA DO ÍCONE ===== */
 
-.app-icon-box {{
-    display: flex !important;
+.stApp a.app-card .app-icon-box {{
+    display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
 
-    width: 42px !important;
-    height: 42px !important;
+    width: 44px !important;
+    height: 44px !important;
     flex-shrink: 0 !important;
 
     border-radius: 10px !important;
 
-    background: rgba(var(--accent-rgb), 0.14) !important;
-    border: 1px solid rgba(var(--accent-rgb), 0.45) !important;
+    background: rgba(var(--accent-rgb), 0.15) !important;
+    border: 1px solid rgba(var(--accent-rgb), 0.5) !important;
 
     box-shadow:
-        inset 0 0 12px rgba(var(--accent-rgb), 0.22),
-        0 0 10px rgba(var(--accent-rgb), 0.18);
+        inset 0 0 12px rgba(var(--accent-rgb), 0.25),
+        0 0 10px rgba(var(--accent-rgb), 0.2) !important;
 
     transition: all 0.24s ease !important;
 }}
 
-a.app-card:hover .app-icon-box {{
-    background: rgba(var(--accent-rgb), 0.24) !important;
+.stApp a.app-card:hover .app-icon-box {{
+    background: rgba(var(--accent-rgb), 0.26) !important;
     border-color: var(--accent) !important;
     box-shadow:
-        inset 0 0 14px rgba(var(--accent-rgb), 0.35),
-        0 0 16px rgba(var(--accent-rgb), 0.45);
+        inset 0 0 14px rgba(var(--accent-rgb), 0.4),
+        0 0 16px rgba(var(--accent-rgb), 0.5) !important;
     transform: scale(1.06);
 }}
 
-.app-icon {{
+.stApp a.app-card .app-icon {{
     font-family: 'Material Symbols Rounded' !important;
 
     font-size: 23px !important;
@@ -371,21 +391,23 @@ a.app-card:hover .app-icon-box {{
 
     line-height: 1 !important;
 
-    text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.75);
+    text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.8);
 }}
 
 /* ===== TEXTOS DO CARD ===== */
 
-.app-text {{
+.stApp a.app-card .app-text {{
     display: flex !important;
     flex-direction: column !important;
     justify-content: center !important;
+    align-items: flex-start !important;
     gap: 3px !important;
-    min-width: 0;
+    min-width: 0 !important;
+    text-align: left !important;
 }}
 
-a.app-card .app-name {{
-    font-size: 1.03rem !important;
+.stApp a.app-card .app-name {{
+    font-size: 1.04rem !important;
     font-weight: 600 !important;
 
     color: #F8FAFC !important;
@@ -397,37 +419,39 @@ a.app-card .app-name {{
     transition: color 0.22s ease !important;
 }}
 
-a.app-card:hover .app-name {{
+.stApp a.app-card:hover .app-name {{
     color: #FFFFFF !important;
-    text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.65);
+    text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.7);
 }}
 
-.app-tag {{
+.stApp a.app-card .app-tag {{
     font-size: 0.72rem !important;
-    font-weight: 400 !important;
+    font-weight: 500 !important;
 
-    color: rgba(var(--accent-rgb), 0.92) !important;
+    color: rgba(var(--accent-rgb), 0.95) !important;
 
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
     text-align: left !important;
 }}
 
 /* ===== SETA À DIREITA ===== */
 
-.app-arrow {{
+.stApp a.app-card .app-arrow {{
     font-family: 'Material Symbols Rounded' !important;
 
     font-size: 21px !important;
     font-weight: 400 !important;
 
-    color: rgba(var(--accent-rgb), 0.7) !important;
+    color: rgba(var(--accent-rgb), 0.75) !important;
 
     flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
     transition: all 0.24s ease !important;
 }}
 
-a.app-card:hover .app-arrow {{
+.stApp a.app-card:hover .app-arrow {{
     color: var(--accent) !important;
     transform: translateX(4px) !important;
     text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.9);
@@ -470,13 +494,15 @@ a.app-card:hover .app-arrow {{
 st.markdown(
     '<h1 class="titulo-central">'
     '<span class="material-symbols-rounded titulo-icon">sports_esports</span>'
-    'Fliperama de Mesa'
+    '<span>Fliperama de Mesa</span>'
     '</h1>',
     unsafe_allow_html=True
 )
 
 st.markdown(
-    '<p class="subtitulo-central">Escolha um quadrante e clique para abrir o jogo em uma nova aba</p>',
+    '<div class="subtitulo-wrap">'
+    '<span class="subtitulo-central">Escolha um quadrante e clique para abrir o jogo em uma nova aba</span>'
+    '</div>',
     unsafe_allow_html=True
 )
 
@@ -529,23 +555,27 @@ def criar_card(nome, info):
     accent = html.escape(info.get("accent", "#38BDF8"))
     rgb = html.escape(info.get("rgb", "56, 189, 248"))
 
-    st.markdown(
-        f'<a class="app-card" '
-        f'style="--accent: {accent}; --accent-rgb: {rgb};" '
+    # Tudo em uma única linha, usando apenas <span> dentro de <a>
+    # para impedir que o parser Markdown do Streamlit quebre o card.
+    bloco_html = (
+        f'<div class="app-card-wrap">'
+        f'<a class="app-card" style="--accent: {accent}; --accent-rgb: {rgb};" '
         f'href="{url_segura}" target="_blank" rel="noopener noreferrer">'
-        f'  <div class="app-left">'
-        f'    <div class="app-icon-box">'
-        f'      <span class="material-symbols-rounded app-icon">{icone}</span>'
-        f'    </div>'
-        f'    <div class="app-text">'
-        f'      <span class="app-name">{nome_seguro}</span>'
-        f'      <span class="app-tag">{tag}</span>'
-        f'    </div>'
-        f'  </div>'
-        f'  <span class="material-symbols-rounded app-arrow">arrow_forward</span>'
-        f'</a>',
-        unsafe_allow_html=True
+        f'<span class="app-left">'
+        f'<span class="app-icon-box">'
+        f'<span class="material-symbols-rounded app-icon">{icone}</span>'
+        f'</span>'
+        f'<span class="app-text">'
+        f'<span class="app-name">{nome_seguro}</span>'
+        f'<span class="app-tag">{tag}</span>'
+        f'</span>'
+        f'</span>'
+        f'<span class="material-symbols-rounded app-arrow">arrow_forward</span>'
+        f'</a>'
+        f'</div>'
     )
+
+    st.markdown(bloco_html, unsafe_allow_html=True)
 
 
 # ==========================================
