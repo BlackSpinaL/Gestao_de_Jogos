@@ -211,10 +211,10 @@ st.markdown('<p class="subtitulo-central">Clique em um jogo para abri-lo em uma 
 
 # --- Dicionário de Aplicativos ---
 apps = {
-    "Cemitério das Almas": {"url": "https://github.com", "icon": "emoji_events"},
-    "Pacman": {"url": "https://github.com", "icon": "emoji_events"},
-    "Pega Ladrão": {"url": "https://github.com", "icon": "emoji_events"},
-    "Rock And Roll Racing": {"url": "https://github.com", "icon": "emoji_events"},
+    "Cemitério das Almas": {"url": "https://github.com/BlackSpinaL/Cemiterio-das-Almas/blob/main/app.py", "icon": "emoji_events"},
+    "Pacman": {"url": "https://github.com/BlackSpinaL/Pacman/blob/main/app.py", "icon": "emoji_events"},
+    "Pega Ladrão": {"url": "https://github.com/BlackSpinaL/Pega_Ladrao/blob/main/app.py", "icon": "emoji_events"},
+    "Rock And Roll Racing": {"url": "https://github.com/BlackSpinaL/Rock_N_Roll_Racing/blob/main/app.py", "icon": "emoji_events"},
 }
 
 # --- Ordenação alfabética em coluna ---
