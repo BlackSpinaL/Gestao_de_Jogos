@@ -253,7 +253,7 @@ with col_dir:
 # --- Rodapé ---
 st.markdown("""
 <p class='rodape-minimo'>
-Jogos de tabuleiro desenvolvidos por <strong>André Torres</strong> · Estratégia, diversão e desafios à mesa<br>
+Jogos de tabuleiro desenvolvidos por <strong>André Torres</strong> · Estratégia, diversão e desafios à mesa.<br>
 © 2026 · Todos os direitos reservados · andretorres.adm@gmail.com
 </p>
 """, unsafe_allow_html=True)
