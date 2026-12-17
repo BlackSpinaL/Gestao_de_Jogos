@@ -71,9 +71,10 @@ def set_background(png_file):
         <style>
         .stApp {{
             background-image:
-                linear-gradient(
-                    rgba(11, 7, 26, 0.72),
-                    rgba(11, 7, 26, 0.78)
+                radial-gradient(
+                    circle at 50% 45%,
+                    rgba(9, 11, 22, 0.45) 0%,
+                    rgba(8, 10, 20, 0.78) 100%
                 ),
                 url("data:image/png;base64,{bin_str}");
 
@@ -164,158 +165,272 @@ span[class*="material-symbols"],
 /* ===== CONTAINER ===== */
 
 .block-container {{
-    max-width: 980px !important;
+    max-width: 960px !important;
     margin: 0 auto !important;
-    padding-top: 1.8rem;
+    padding-top: 2.2rem;
     padding-bottom: 2rem;
     padding-left: 2rem;
     padding-right: 2rem;
 }}
 
-/* ===== TÍTULO ===== */
+/* ===== TÍTULO ARCADE ===== */
 
 .titulo-central {{
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-    gap: 10px !important;
+    gap: 12px !important;
 
     text-align: center !important;
     color: #F8FAFC !important;
 
     font-weight: 700;
-    font-size: 1.75rem;
-    line-height: 1.25;
+    font-size: 2rem;
+    line-height: 1.2;
 
-    margin: 0 0 0.5rem 0;
-    letter-spacing: 0.4px;
+    margin: 0 0 0.55rem 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 
     text-shadow:
-        0 2px 12px rgba(0, 0, 0, 0.95),
-        0 0 18px rgba(56, 189, 248, 0.35);
+        0 2px 10px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(56, 189, 248, 0.65),
+        0 0 32px rgba(192, 132, 252, 0.35);
 }}
 
 .titulo-icon {{
     font-family: 'Material Symbols Rounded' !important;
 
-    font-size: 2rem !important;
+    font-size: 2.2rem !important;
     font-weight: 400 !important;
 
     color: #FACC15 !important;
     line-height: 1 !important;
 
     text-shadow:
-        0 0 12px rgba(250, 204, 21, 0.55);
+        0 0 14px rgba(250, 204, 21, 0.85),
+        0 0 28px rgba(250, 204, 21, 0.45);
 }}
 
-/* ===== SUBTÍTULO ===== */
+/* ===== SUBTÍTULO EM PÍLULA ===== */
 
 .subtitulo-central {{
+    display: table;
+    margin: 0 auto 2.2rem auto;
+
+    padding: 0.32rem 1rem;
+
+    background: rgba(12, 16, 32, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 999px;
+
+    backdrop-filter: blur(8px);
+
     text-align: center !important;
-
     color: #BAE6FD !important;
+
     font-weight: 400;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.4px;
 
-    margin: 0 0 2.4rem 0;
-    letter-spacing: 0.25px;
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.5),
+        inset 0 0 10px rgba(56, 189, 248, 0.1);
 
-    text-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.95);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }}
 
-/* ===== CARDS DOS JOGOS ===== */
+/* ===== CARDS DOS JOGOS (ESTILO ISOMÉTRICO NEON) ===== */
 
 a.app-card {{
+    position: relative;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
 
-    gap: 1rem !important;
+    gap: 0.9rem !important;
 
     width: 100% !important;
-    min-height: 56px !important;
+    min-height: 76px !important;
 
-    padding: 0.75rem 1.15rem !important;
-    margin-bottom: 0.65rem !important;
+    padding: 0.85rem 1.1rem !important;
+    margin-bottom: 0.85rem !important;
 
-    background: rgba(22, 14, 48, 0.86) !important;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 17, 34, 0.86) 0%,
+            rgba(18, 22, 44, 0.76) 100%
+        ) !important;
 
-    backdrop-filter: blur(10px) !important;
+    backdrop-filter: blur(12px) !important;
 
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    border-radius: 10px !important;
+    border: 1px solid rgba(var(--accent-rgb), 0.42) !important;
+    border-left: 4px solid var(--accent) !important;
+    border-radius: 12px !important;
 
     box-shadow:
-        0 4px 12px rgba(0, 0, 0, 0.55),
-        inset 0 0 12px rgba(56, 189, 248, 0.06) !important;
+        0 6px 18px rgba(0, 0, 0, 0.6),
+        inset 0 0 18px rgba(var(--accent-rgb), 0.08),
+        0 0 12px rgba(var(--accent-rgb), 0.12) !important;
 
     color: #F1F5F9 !important;
-
     text-decoration: none !important;
 
-    transition: all 0.22s ease !important;
+    transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    overflow: hidden;
+}}
+
+/* Brilho diagonal sutil no card */
+
+a.app-card::before {{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(var(--accent-rgb), 0.08) 50%,
+        transparent 80%
+    );
+    pointer-events: none;
 }}
 
 /* ===== EFEITO HOVER ===== */
 
 a.app-card:hover {{
-    background: rgba(34, 22, 72, 0.95) !important;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(22, 27, 52, 0.95) 0%,
+            rgba(28, 32, 62, 0.88) 100%
+        ) !important;
 
-    border-color: #FACC15 !important;
+    border-color: rgba(var(--accent-rgb), 0.95) !important;
+    border-left-color: var(--accent) !important;
 
-    transform: translateY(-2px) !important;
+    transform: translateY(-3px) scale(1.008) !important;
 
     box-shadow:
-        0 6px 18px rgba(250, 204, 21, 0.25),
-        0 0 10px rgba(56, 189, 248, 0.2) !important;
+        0 10px 24px rgba(0, 0, 0, 0.7),
+        0 0 22px rgba(var(--accent-rgb), 0.38),
+        inset 0 0 24px rgba(var(--accent-rgb), 0.16) !important;
 
     text-decoration: none !important;
 }}
 
-/* ===== NOME DO JOGO ===== */
+/* ===== LADO ESQUERDO DO CARD ===== */
+
+.app-left {{
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.85rem !important;
+    flex: 1 !important;
+    min-width: 0;
+}}
+
+/* ===== CÁPSULA DO ÍCONE ===== */
+
+.app-icon-box {{
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 42px !important;
+    height: 42px !important;
+    flex-shrink: 0 !important;
+
+    border-radius: 10px !important;
+
+    background: rgba(var(--accent-rgb), 0.14) !important;
+    border: 1px solid rgba(var(--accent-rgb), 0.45) !important;
+
+    box-shadow:
+        inset 0 0 12px rgba(var(--accent-rgb), 0.22),
+        0 0 10px rgba(var(--accent-rgb), 0.18);
+
+    transition: all 0.24s ease !important;
+}}
+
+a.app-card:hover .app-icon-box {{
+    background: rgba(var(--accent-rgb), 0.24) !important;
+    border-color: var(--accent) !important;
+    box-shadow:
+        inset 0 0 14px rgba(var(--accent-rgb), 0.35),
+        0 0 16px rgba(var(--accent-rgb), 0.45);
+    transform: scale(1.06);
+}}
+
+.app-icon {{
+    font-family: 'Material Symbols Rounded' !important;
+
+    font-size: 23px !important;
+    font-weight: 400 !important;
+
+    color: var(--accent) !important;
+
+    line-height: 1 !important;
+
+    text-shadow: 0 0 10px rgba(var(--accent-rgb), 0.75);
+}}
+
+/* ===== TEXTOS DO CARD ===== */
+
+.app-text {{
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    min-width: 0;
+}}
 
 a.app-card .app-name {{
-    font-size: 1.05rem !important;
-    font-weight: 500 !important;
+    font-size: 1.03rem !important;
+    font-weight: 600 !important;
 
-    color: #F1F5F9 !important;
+    color: #F8FAFC !important;
 
-    line-height: 1.35 !important;
+    line-height: 1.25 !important;
     text-align: left !important;
 
-    flex: 1 !important;
-
+    letter-spacing: 0.2px;
     transition: color 0.22s ease !important;
 }}
 
 a.app-card:hover .app-name {{
-    color: #FEF08A !important;
+    color: #FFFFFF !important;
+    text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.65);
 }}
 
-/* ===== ÍCONES DOS JOGOS ===== */
-
-a.app-card .app-icon {{
-    font-family: 'Material Symbols Rounded' !important;
-
-    font-size: 22px !important;
+.app-tag {{
+    font-size: 0.72rem !important;
     font-weight: 400 !important;
 
-    color: #38BDF8 !important;
+    color: rgba(var(--accent-rgb), 0.92) !important;
 
-    flex-shrink: 0 !important;
-
-    transition: all 0.22s ease !important;
-
-    opacity: 0.9 !important;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    text-align: left !important;
 }}
 
-a.app-card:hover .app-icon {{
-    color: #FACC15 !important;
+/* ===== SETA À DIREITA ===== */
 
-    opacity: 1 !important;
+.app-arrow {{
+    font-family: 'Material Symbols Rounded' !important;
 
-    transform: translateX(3px) !important;
+    font-size: 21px !important;
+    font-weight: 400 !important;
+
+    color: rgba(var(--accent-rgb), 0.7) !important;
+
+    flex-shrink: 0 !important;
+    transition: all 0.24s ease !important;
+}}
+
+a.app-card:hover .app-arrow {{
+    color: var(--accent) !important;
+    transform: translateX(4px) !important;
+    text-shadow: 0 0 12px rgba(var(--accent-rgb), 0.9);
 }}
 
 /* ===== RODAPÉ ===== */
@@ -327,18 +442,21 @@ a.app-card:hover .app-icon {{
 
     font-size: 10.5px;
 
-    margin-top: 2.5rem;
+    margin-top: 2.6rem;
+    padding-top: 0.9rem;
 
-    letter-spacing: 0.3px;
-    line-height: 1.6;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
 
-    text-shadow:
-        0 1px 4px rgba(0, 0, 0, 0.98);
+    letter-spacing: 0.35px;
+    line-height: 1.7;
+
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
 }}
 
 .rodape-minimo strong {{
     color: #FACC15 !important;
     font-weight: 600;
+    text-shadow: 0 0 8px rgba(250, 204, 21, 0.4);
 }}
 
 </style>
@@ -358,31 +476,43 @@ st.markdown(
 )
 
 st.markdown(
-    '<p class="subtitulo-central">Clique em um jogo para abri-lo em uma nova aba</p>',
+    '<p class="subtitulo-central">Escolha um quadrante e clique para abrir o jogo em uma nova aba</p>',
     unsafe_allow_html=True
 )
 
 
 # ==========================================
-# CADASTRO DOS JOGOS
+# CADASTRO DOS JOGOS (COM CORES DOS QUADRANTES)
 # ==========================================
 
 apps = {
     "Cemitério das Almas": {
         "url": "https://cemiteriodasalmas.streamlit.app/",
-        "icon": "skull"
+        "icon": "skull",
+        "tag": "Terror & Estratégia",
+        "accent": "#2DD4BF",
+        "rgb": "45, 212, 191"
     },
     "Pacman": {
         "url": "https://pacmantabuleiro.streamlit.app/",
-        "icon": "sports_esports"
+        "icon": "sports_esports",
+        "tag": "Labirinto Arcade",
+        "accent": "#FACC15",
+        "rgb": "250, 204, 21"
     },
     "Pega Ladrão": {
         "url": "https://pegaladrao.streamlit.app/",
-        "icon": "directions_run"
+        "icon": "directions_run",
+        "tag": "Ação & Perseguição",
+        "accent": "#FBBF24",
+        "rgb": "251, 191, 36"
     },
     "Rock And Roll Racing": {
         "url": "https://rocknrollracing.streamlit.app/",
-        "icon": "sports_motorsports"
+        "icon": "sports_motorsports",
+        "tag": "Corrida & Turbo",
+        "accent": "#C084FC",
+        "rgb": "192, 132, 252"
     },
 }
 
@@ -395,11 +525,24 @@ def criar_card(nome, info):
     nome_seguro = html.escape(nome)
     url_segura = html.escape(info["url"], quote=True)
     icone = html.escape(info["icon"])
+    tag = html.escape(info.get("tag", "Jogar agora"))
+    accent = html.escape(info.get("accent", "#38BDF8"))
+    rgb = html.escape(info.get("rgb", "56, 189, 248"))
 
     st.markdown(
-        f'<a class="app-card" href="{url_segura}" target="_blank" rel="noopener noreferrer">'
-        f'<span class="app-name">{nome_seguro}</span>'
-        f'<span class="app-icon">{icone}</span>'
+        f'<a class="app-card" '
+        f'style="--accent: {accent}; --accent-rgb: {rgb};" '
+        f'href="{url_segura}" target="_blank" rel="noopener noreferrer">'
+        f'  <div class="app-left">'
+        f'    <div class="app-icon-box">'
+        f'      <span class="material-symbols-rounded app-icon">{icone}</span>'
+        f'    </div>'
+        f'    <div class="app-text">'
+        f'      <span class="app-name">{nome_seguro}</span>'
+        f'      <span class="app-tag">{tag}</span>'
+        f'    </div>'
+        f'  </div>'
+        f'  <span class="material-symbols-rounded app-arrow">arrow_forward</span>'
         f'</a>',
         unsafe_allow_html=True
     )
@@ -407,6 +550,7 @@ def criar_card(nome, info):
 
 # ==========================================
 # ORGANIZAÇÃO ALFABÉTICA EM DUAS COLUNAS
+# (Espelhando os 4 quadrantes do fundo)
 # ==========================================
 
 itens_ordenados = sorted(
@@ -419,17 +563,17 @@ meio = (len(itens_ordenados) + 1) // 2
 coluna_1 = itens_ordenados[:meio]
 coluna_2 = itens_ordenados[meio:]
 
-col_esq, col_dir = st.columns(2)
+col_esq, col_dir = st.columns(2, gap="medium")
 
 
-# ===== COLUNA ESQUERDA =====
+# ===== COLUNA ESQUERDA (Topo: Cemitério | Baixo: Pacman) =====
 
 with col_esq:
     for nome, info in coluna_1:
         criar_card(nome, info)
 
 
-# ===== COLUNA DIREITA =====
+# ===== COLUNA DIREITA (Topo: Pega Ladrão | Baixo: Racing) =====
 
 with col_dir:
     for nome, info in coluna_2:
