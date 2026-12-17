@@ -32,7 +32,7 @@ def set_background(png_file):
         page_bg_img = f'''
         <style>
         .stApp {{
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("data:image/jpeg;base64,{bin_str}");
+            background-image: linear-gradient(rgba(11, 7, 26, 0.72), rgba(11, 7, 26, 0.78)), url("data:image/jpeg;base64,{bin_str}");
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
@@ -77,7 +77,7 @@ st.markdown(f"""
         color: #FFFFFF !important;
     }}
 
-    /* ===== Container mais estreito (ajuste 1) ===== */
+    /* ===== Container ===== */
     .block-container {{
         max-width: 980px !important;
         margin: 0 auto !important;
@@ -87,42 +87,43 @@ st.markdown(f"""
         padding-right: 2rem;
     }}
 
-    /* ===== TÍTULO (ícone só na frente — ajuste 2) ===== */
+    /* ===== TÍTULO (Ciano + Dourado Retrô) ===== */
     .titulo-central {{
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
         gap: 10px !important;
         text-align: center !important;
-        color: #F1F5F9 !important;
+        color: #F8FAFC !important;
         font-weight: 700;
         font-size: 1.75rem;
         line-height: 1.25;
         margin: 0 0 0.5rem 0;
-        letter-spacing: 0.3px;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+        letter-spacing: 0.4px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95), 0 0 18px rgba(56, 189, 248, 0.35);
     }}
 
     .titulo-icon {{
         font-family: 'Material Symbols Rounded' !important;
         font-size: 2rem !important;
         font-weight: 400 !important;
-        color: #60A5FA !important;
+        color: #FACC15 !important;
         line-height: 1 !important;
+        text-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
     }}
 
-    /* ===== Subtítulo com mais respiro (ajuste 3) ===== */
+    /* ===== Subtítulo ===== */
     .subtitulo-central {{
         text-align: center !important;
-        color: #94A3B8 !important;
+        color: #BAE6FD !important;
         font-weight: 400;
         font-size: 0.85rem;
         margin: 0 0 2.4rem 0;
-        letter-spacing: 0.2px;
-        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        letter-spacing: 0.25px;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
     }}
 
-    /* ===== CARD ===== */
+    /* ===== CARD (Índigo Escuro + Ciano + Hover Dourado) ===== */
     a.app-card {{
         display: flex !important;
         align-items: center !important;
@@ -132,31 +133,31 @@ st.markdown(f"""
         width: 100% !important;
         min-height: 56px !important;
         padding: 0.75rem 1.15rem !important;
-        margin-bottom: 0.55rem !important;
+        margin-bottom: 0.65rem !important;
 
-        background: rgba(38, 41, 48, 0.82) !important;
+        background: rgba(22, 14, 48, 0.86) !important;
         backdrop-filter: blur(10px) !important;
-        border: 1px solid rgba(203, 213, 225, 0.15) !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
         border-radius: 10px !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.06) !important;
 
-        color: #E2E8F0 !important;
+        color: #F1F5F9 !important;
         text-decoration: none !important;
         transition: all 0.22s ease !important;
     }}
 
     a.app-card:hover {{
-        background: rgba(51, 55, 64, 0.95) !important;
-        border-color: rgba(96, 165, 250, 0.45) !important;
+        background: rgba(34, 22, 72, 0.95) !important;
+        border-color: #FACC15 !important;
         transform: translateY(-2px) !important;
-        box-shadow: 0 6px 16px rgba(59, 130, 246, 0.18) !important;
+        box-shadow: 0 6px 18px rgba(250, 204, 21, 0.25), 0 0 10px rgba(56, 189, 248, 0.2) !important;
         text-decoration: none !important;
     }}
 
     a.app-card .app-name {{
         font-size: 1.05rem !important;
         font-weight: 500 !important;
-        color: #E2E8F0 !important;
+        color: #F1F5F9 !important;
         line-height: 1.35 !important;
         text-align: left !important;
         flex: 1 !important;
@@ -164,48 +165,49 @@ st.markdown(f"""
     }}
 
     a.app-card:hover .app-name {{
-        color: #FFFFFF !important;
+        color: #FEF08A !important;
     }}
 
     a.app-card .app-icon {{
         font-family: 'Material Symbols Rounded' !important;
         font-size: 22px !important;
         font-weight: 400 !important;
-        color: #60A5FA !important;
+        color: #38BDF8 !important;
         flex-shrink: 0 !important;
         transition: all 0.22s ease !important;
-        opacity: 0.85 !important;
+        opacity: 0.9 !important;
     }}
 
     a.app-card:hover .app-icon {{
-        color: #93C5FD !important;
+        color: #FACC15 !important;
         opacity: 1 !important;
         transform: translateX(3px) !important;
     }}
 
+    /* ===== Rodapé ===== */
     .rodape-minimo {{
         text-align: center;
-        color: #64748B !important;
+        color: #94A3B8 !important;
         font-size: 10.5px;
         margin-top: 2.5rem;
         letter-spacing: 0.3px;
         line-height: 1.6;
-        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.98);
     }}
 
     .rodape-minimo strong {{
-        color: #94A3B8 !important;
-        font-weight: 500;
+        color: #FACC15 !important;
+        font-weight: 600;
     }}
 </style>
 """, unsafe_allow_html=True)
 
-# --- Título (ícone só na frente) ---
+# --- Título ---
 st.markdown(
     '<h1 class="titulo-central"><span class="material-symbols-rounded titulo-icon">sports_esports</span>Fliperama de Mesa</h1>',
     unsafe_allow_html=True
 )
-st.markdown('<p class="subtitulo-central">Clique em um aplicativo para abri-lo em uma nova aba</p>', unsafe_allow_html=True)
+st.markdown('<p class="subtitulo-central">Clique em um jogo para abri-lo em uma nova aba</p>', unsafe_allow_html=True)
 
 # --- Dicionário de Aplicativos ---
 apps = {
