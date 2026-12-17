@@ -23,7 +23,7 @@ def get_font_face_css():
     if font_700:
         css += f"@font-face {{ font-family: 'Rawline'; src: url('data:font/ttf;base64,{font_700}') format('truetype'); font-weight: 700; }}"
     if not css:
-        return "@import url('https://cdntgr.servicos.gov.br/fonts/rawline/rawline.css');"
+        return "@import url('https://servicos.gov.br');"
     return css
 
 def set_background(png_file):
@@ -51,7 +51,7 @@ if not set_background('fundo.jpg'):
 font_css = get_font_face_css()
 
 st.markdown("""
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0" />
+<link rel="stylesheet" href="https://googleapis.com" />
 """, unsafe_allow_html=True)
 
 st.markdown(f"""
@@ -87,8 +87,12 @@ st.markdown(f"""
         padding-right: 2rem;
     }}
 
-    /* ===== TÍTULO (emoji só na frente — ajuste 2) ===== */
+    /* ===== TÍTULO (ícone só na frente — ajuste 2) ===== */
     .titulo-central {{
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 10px !important;
         text-align: center !important;
         color: #F1F5F9 !important;
         font-weight: 700;
@@ -97,6 +101,14 @@ st.markdown(f"""
         margin: 0 0 0.5rem 0;
         letter-spacing: 0.3px;
         text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+    }}
+
+    .titulo-icon {{
+        font-family: 'Material Symbols Rounded' !important;
+        font-size: 2rem !important;
+        font-weight: 400 !important;
+        color: #60A5FA !important;
+        line-height: 1 !important;
     }}
 
     /* ===== Subtítulo com mais respiro (ajuste 3) ===== */
@@ -188,16 +200,19 @@ st.markdown(f"""
 </style>
 """, unsafe_allow_html=True)
 
-# --- Título (emoji só na frente) ---
-st.markdown('<h1 class="titulo-central">🏫 Sistema de Gerenciamento Escolar</h1>', unsafe_allow_html=True)
+# --- Título (ícone só na frente) ---
+st.markdown(
+    '<h1 class="titulo-central"><span class="material-symbols-rounded titulo-icon">sports_esports</span>Fliperama de Mesa</h1>',
+    unsafe_allow_html=True
+)
 st.markdown('<p class="subtitulo-central">Clique em um aplicativo para abri-lo em uma nova aba</p>', unsafe_allow_html=True)
 
 # --- Dicionário de Aplicativos ---
 apps = {
- "Cemitério das Almas": {"url": "https://github.com/BlackSpinaL/Cemiterio-das-Almas/", "icon": "emoji_events"},
- "Pacman": {"url": "https://github.com/BlackSpinaL/Pacman/", "icon": "emoji_events"},
- "Pega Ladrão": {"url": "https://github.com/BlackSpinaL/Pega_Ladrao/", "icon": "emoji_events"},
- "Rock And Roll Racing": {"url": "https://github.com/BlackSpinaL/Rock_N_Roll_Racing/", "icon": "emoji_events"},
+    "Cemitério das Almas": {"url": "https://github.com", "icon": "emoji_events"},
+    "Pacman": {"url": "https://github.com", "icon": "emoji_events"},
+    "Pega Ladrão": {"url": "https://github.com", "icon": "emoji_events"},
+    "Rock And Roll Racing": {"url": "https://github.com", "icon": "emoji_events"},
 }
 
 # --- Ordenação alfabética em coluna ---
@@ -236,7 +251,7 @@ with col_dir:
 # --- Rodapé ---
 st.markdown("""
 <p class='rodape-minimo'>
-Aplicativos desenvolvidos por <strong>André Torres</strong> · Gestão escolar eficiente, organizada e prática<br>
+Jogos de tabuleiro desenvolvidos por <strong>André Torres</strong> · Estratégia, diversão e desafios à mesa<br>
 © 2026 · Todos os direitos reservados · andretorres.adm@gmail.com
 </p>
 """, unsafe_allow_html=True)
