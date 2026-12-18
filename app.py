@@ -501,14 +501,14 @@ st.markdown(
 
 st.markdown(
     '<div class="subtitulo-wrap">'
-    '<span class="subtitulo-central">Escolha um quadrante e clique para abrir o jogo em uma nova aba</span>'
+    '<span class="subtitulo-central">Escolha um jogo e clique para abrir em uma nova aba</span>'
     '</div>',
     unsafe_allow_html=True
 )
 
 
 # ==========================================
-# CADASTRO DOS JOGOS (COM CORES DOS QUADRANTES)
+# CADASTRO DOS JOGOS (COM CORES DOS CARDS)
 # ==========================================
 
 apps = {
@@ -539,6 +539,13 @@ apps = {
         "tag": "Corrida & Turbo",
         "accent": "#C084FC",
         "rgb": "192, 132, 252"
+    },
+    "Sequência": {
+        "url": "https://sequencia.streamlit.app/",
+        "icon": "grid_view",
+        "tag": "Cartas & Estratégia",
+        "accent": "#38BDF8",
+        "rgb": "56, 189, 248"
     },
 }
 
@@ -580,7 +587,6 @@ def criar_card(nome, info):
 
 # ==========================================
 # ORGANIZAÇÃO ALFABÉTICA EM DUAS COLUNAS
-# (Espelhando os 4 quadrantes do fundo)
 # ==========================================
 
 itens_ordenados = sorted(
@@ -596,14 +602,14 @@ coluna_2 = itens_ordenados[meio:]
 col_esq, col_dir = st.columns(2, gap="medium")
 
 
-# ===== COLUNA ESQUERDA (Topo: Cemitério | Baixo: Pacman) =====
+# ===== COLUNA ESQUERDA =====
 
 with col_esq:
     for nome, info in coluna_1:
         criar_card(nome, info)
 
 
-# ===== COLUNA DIREITA (Topo: Pega Ladrão | Baixo: Racing) =====
+# ===== COLUNA DIREITA =====
 
 with col_dir:
     for nome, info in coluna_2:
